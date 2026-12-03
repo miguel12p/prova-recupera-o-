@@ -600,3 +600,22 @@ select:focus {
 .grafico-barra-grupo:focus {
   outline: none;
 }
+
+/* ===== Soma das vendas (rodapé da lista de vendas) ===== */
+.soma-vendas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  background: var(--petroleo-claro);
+  border: 1px solid var(--petroleo-borda);
+  border-radius: var(--raio);
+  color: var(--petroleo-escuro);
+}
+
+.soma-vendas strong {
+  font-size: 1.15rem;
+}

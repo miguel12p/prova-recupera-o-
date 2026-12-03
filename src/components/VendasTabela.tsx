@@ -12,7 +12,12 @@ export default function VendasTabela({ vendas, onEditar, onExcluir }: Props) {
     return <p className="vazio-lista">Nenhuma venda registrada.</p>
   }
 
+  // Soma das vendas que aparecem na lista (respeita o filtro de categoria).
+  const somaValor = Math.round(vendas.reduce((soma, v) => soma + v.valor_total, 0) * 100) / 100
+  const somaUnidades = vendas.reduce((soma, v) => soma + v.quantidade, 0)
+
   return (
+    <>
     <div className="tabela-container">
       <table className="tabela">
         <thead>
@@ -58,5 +63,12 @@ export default function VendasTabela({ vendas, onEditar, onExcluir }: Props) {
         </tbody>
       </table>
     </div>
+    <div className="soma-vendas" aria-label="Soma das vendas listadas">
+      <span>
+        {vendas.length} venda(s) · {somaUnidades} unidade(s) vendida(s)
+      </span>
+      <strong>Total das vendas: {formatarMoeda(somaValor)}</strong>
+    </div>
+    </>
   )
 }
