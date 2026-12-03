@@ -58,7 +58,7 @@ export default function VendaForm({ instrumentos, edicao, onSalvar, onCancelar }
   }
 
   // REGRA 2 (prévia): valor_total = preço x quantidade. O cálculo oficial é feito no servidor.
-  const previa = selecionado && qtdValida ? Math.round(selecionado.preco * qtdNumero * 100) / 100 : null
+  const previa = selecionado && qtdValida && !erroEstoque ? Math.round(selecionado.preco * qtdNumero * 100) / 100 : null
 
   function alterou(campo: string) {
     setErrosServidor((atuais) => {

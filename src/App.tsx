@@ -134,6 +134,11 @@ export default function App() {
     }
   }
 
+  function trocarAba(nova: Aba) {
+    setAba(nova)
+    setAviso(null)
+  }
+
   function rolarParaTopo() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
@@ -157,10 +162,10 @@ export default function App() {
 
         <div className="barra-controles">
           <nav className="abas" aria-label="Seções">
-            <button type="button" className={aba === 'instrumentos' ? 'aba ativa' : 'aba'} aria-current={aba === 'instrumentos' ? 'page' : undefined} onClick={() => setAba('instrumentos')}>
+            <button type="button" className={aba === 'instrumentos' ? 'aba ativa' : 'aba'} aria-current={aba === 'instrumentos' ? 'page' : undefined} onClick={() => trocarAba('instrumentos')}>
               Instrumentos ({instrumentos.length})
             </button>
-            <button type="button" className={aba === 'vendas' ? 'aba ativa' : 'aba'} aria-current={aba === 'vendas' ? 'page' : undefined} onClick={() => setAba('vendas')}>
+            <button type="button" className={aba === 'vendas' ? 'aba ativa' : 'aba'} aria-current={aba === 'vendas' ? 'page' : undefined} onClick={() => trocarAba('vendas')}>
               Vendas ({vendas.length})
             </button>
           </nav>

@@ -419,6 +419,10 @@ select:focus {
   white-space: nowrap;
 }
 
+.tabela td[data-label='Data'] {
+  white-space: nowrap;
+}
+
 .vazio-lista {
   margin: 8px 0;
   padding: 18px;
