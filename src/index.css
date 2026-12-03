@@ -1,4 +1,527 @@
+/* ===== Tema: verde petróleo (teal) + fundo claro ===== */
+:root {
+  --petroleo: #0f5f66;
+  --petroleo-escuro: #0a464c;
+  --petroleo-claro: #e3f1f2;
+  --petroleo-borda: #b9d9dc;
+  --fundo: #f3f7f8;
+  --superficie: #ffffff;
+  --texto: #1c2b2e;
+  --texto-suave: #5a6b6f;
+  --borda: #dbe5e7;
+  --perigo: #b42318;
+  --perigo-claro: #fdecea;
+  --alerta: #b45309;
+  --alerta-claro: #fff7e6;
+  --alerta-borda: #f0b44c;
+  --sucesso-claro: #e6f6ee;
+  --sucesso: #146c43;
+  --raio: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+/* ===== Cabeçalho ===== */
+.cabecalho {
+  background: var(--petroleo);
+  color: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 15%);
+}
+
+.cabecalho-conteudo {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 18px 20px;
+}
+
+.cabecalho h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.5rem;
+}
+
+.cabecalho p {
+  margin: 2px 0 0 44px;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.logo {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--petroleo);
+  font-size: 1.2rem;
+}
+
+/* ===== Layout geral ===== */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.cartao {
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio);
+  padding: 18px 20px;
+  box-shadow: 0 1px 3px rgb(15 95 102 / 8%);
+}
+
+.cartao h2 {
+  font-size: 1.15rem;
+  color: var(--petroleo-escuro);
+  margin-bottom: 12px;
+}
+
+/* ===== Resumo / faturamento ===== */
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.card-resumo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-left: 5px solid var(--petroleo-borda);
+  border-radius: var(--raio);
+  padding: 14px 16px;
+}
+
+.card-resumo.destaque {
+  background: var(--petroleo);
+  border-color: var(--petroleo);
+  border-left-color: #5fc2c9;
+  color: #fff;
+}
+
+.card-titulo {
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+}
+
+.card-valor {
+  font-size: 1.55rem;
+}
+
+.card-detalhe {
+  font-size: 0.82rem;
+  opacity: 0.75;
+}
+
+/* ===== Abas e filtro ===== */
+.barra-controles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.abas {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.aba {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid var(--petroleo-borda);
+  background: var(--superficie);
+  color: var(--petroleo);
+  cursor: pointer;
+}
+
+.aba:hover {
+  background: var(--petroleo-claro);
+}
+
+.aba.ativa {
+  background: var(--petroleo);
+  border-color: var(--petroleo);
+  color: #fff;
+}
+
+.filtro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.filtro label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+
+/* ===== Avisos ===== */
+.aviso {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid;
+  font-weight: 500;
+}
+
+.aviso-sucesso {
+  background: var(--sucesso-claro);
+  border-color: #9ad6b5;
+  color: var(--sucesso);
+}
+
+.aviso-erro {
+  background: var(--perigo-claro);
+  border-color: #f1a9a3;
+  color: var(--perigo);
+}
+
+.aviso-fechar {
+  border: none;
+  background: transparent;
+  color: inherit;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ===== Formulários ===== */
+.legenda-form {
+  margin: -6px 0 12px;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.grade-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campo label {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.obrigatorio {
+  color: var(--perigo);
+  font-weight: 700;
+}
+
+input,
+select {
+  font: inherit;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #b7c6c9;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+}
+
+input:focus,
+select:focus {
+  outline: 3px solid rgb(15 95 102 / 25%);
+  border-color: var(--petroleo);
+}
+
+/* Destaque dos campos obrigatórios VAZIOS (antes de enviar) */
+.campo-vazio input,
+.campo-vazio select {
+  background: var(--alerta-claro);
+  border: 2px solid var(--alerta-borda);
+}
+
+.campo-vazio label {
+  color: var(--alerta);
+}
+
+/* Campo com erro depois de tentar enviar / recusado pelo servidor */
+.campo-erro input,
+.campo-erro select {
+  background: var(--perigo-claro);
+  border: 2px solid var(--perigo);
+}
+
+.campo-erro label {
+  color: var(--perigo);
+}
+
+.msg {
+  font-size: 0.8rem;
+}
+
+.msg-vazio {
+  color: var(--alerta);
+  font-weight: 600;
+}
+
+.msg-erro {
+  color: var(--perigo);
+  font-weight: 600;
+}
+
+.msg-dica {
+  color: var(--texto-suave);
+}
+
+.previa-total {
+  margin: 14px 0 0;
+  padding: 10px 14px;
+  background: var(--petroleo-claro);
+  border-radius: 8px;
+  color: var(--petroleo-escuro);
+}
+
+.acoes-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* ===== Botões ===== */
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 2px solid var(--petroleo);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.btn-primario {
+  background: var(--petroleo);
+  color: #fff;
+}
+
+.btn-primario:hover:not(:disabled) {
+  background: var(--petroleo-escuro);
+  border-color: var(--petroleo-escuro);
+}
+
+.btn-secundario {
+  background: #fff;
+  color: var(--petroleo);
+}
+
+.btn-secundario:hover {
+  background: var(--petroleo-claro);
+}
+
+.btn-perigo {
+  background: #fff;
+  color: var(--perigo);
+  border-color: var(--perigo);
+}
+
+.btn-perigo:hover {
+  background: var(--perigo-claro);
+}
+
+.btn-pequeno {
+  padding: 5px 12px;
+  font-size: 0.85rem;
+}
+
+/* ===== Tabelas claras ===== */
+.tabela-container {
+  overflow-x: auto;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabela th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--petroleo-claro);
+  color: var(--petroleo-escuro);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 2px solid var(--petroleo-borda);
+  white-space: nowrap;
+}
+
+.tabela td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--borda);
+  vertical-align: middle;
+}
+
+.tabela tbody tr:nth-child(even) {
+  background: #f8fbfb;
+}
+
+.tabela tbody tr:hover {
+  background: #eef6f7;
+}
+
+.tabela .num {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tabela .acoes-col {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.vazio-lista {
+  margin: 8px 0;
+  padding: 18px;
+  text-align: center;
+  color: var(--texto-suave);
+  background: #f8fbfb;
+  border: 1px dashed var(--borda);
+  border-radius: 8px;
+}
+
+.selo {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.selo-categoria {
+  background: var(--petroleo-claro);
+  color: var(--petroleo-escuro);
+  border: 1px solid var(--petroleo-borda);
+}
+
+.selo-baixo {
+  background: var(--alerta-claro);
+  color: var(--alerta);
+  border: 1px solid var(--alerta-borda);
+}
+
+.selo-esgotado {
+  background: var(--perigo-claro);
+  color: var(--perigo);
+  border: 1px solid #f1a9a3;
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 760px) {
+  .container {
+    padding: 14px;
+  }
+
+  .cabecalho h1 {
+    font-size: 1.2rem;
+  }
+
+  .cabecalho p {
+    margin-left: 0;
+  }
+
+  .barra-controles {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .abas .aba {
+    flex: 1;
+  }
+
+  .acoes-form .btn {
+    flex: 1 1 100%;
+  }
+
+  /* Tabela vira uma lista de "cartões": cada linha mostra o nome da coluna ao lado do valor */
+  .tabela thead {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .tabela,
+  .tabela tbody,
+  .tabela tr,
+  .tabela td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabela tr {
+    margin-bottom: 12px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .tabela td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: right;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .tabela td:last-child {
+    border-bottom: none;
+  }
+
+  .tabela td::before {
+    content: attr(data-label);
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--petroleo);
+    text-align: left;
+  }
 }
