@@ -45,3 +45,28 @@ export interface Resumo {
 }
 
 export type ErrosPorCampo = Record<string, string>
+
+export interface TotalMes {
+  mes: number
+  total: number
+  quantidade: number
+}
+
+export interface TotalDia {
+  dia: number
+  total: number
+  quantidade: number
+}
+
+export interface Financeiro {
+  ano: number
+  mes: number
+  categoria: Categoria | null
+  total_ano: number
+  vendas_ano: number
+  total_mes: number
+  vendas_mes: number
+  por_mes: TotalMes[]
+  por_dia: TotalDia[]
+  anos_disponiveis: number[]
+}

@@ -1,5 +1,5 @@
 // Regras de negócio e comandos SQL do sistema.
-import { consultar, executar, obter, transacao } from './db.ts'
+import { consultar, executar, obter, transacao, type Parametros } from './db.ts'
 import {
   ErroApi,
   arredondar,
@@ -217,5 +217,84 @@ export function gerarResumo(categoria: Categoria | null): Resumo {
     quantidade_vendas_categoria: vendasCategoria,
     total_instrumentos: Number(estoque?.itens ?? 0),
     unidades_em_estoque: Number(estoque?.unidades ?? 0),
+  }
+}
+
+// ---------------------------------------------------------------- FINANCEIRO (gráficos do mês e do ano)
+
+export interface TotalMes {
+  mes: number
+  total: number
+  quantidade: number
+}
+
+export interface TotalDia {
+  dia: number
+  total: number
+  quantidade: number
+}
+
+export interface Financeiro {
+  ano: number
+  mes: number
+  categoria: Categoria | null
+  total_ano: number
+  vendas_ano: number
+  total_mes: number
+  vendas_mes: number
+  por_mes: TotalMes[] // sempre 12 posições (jan a dez)
+  por_dia: TotalDia[] // um item para cada dia do mês escolhido
+  anos_disponiveis: number[]
+}
+
+/** Soma o valor_total de todas as vendas do ano (por mês) e do mês escolhido (por dia). */
+export function gerarFinanceiro(ano: number, mes: number, categoria: Categoria | null): Financeiro {
+  const filtroCategoria = categoria ? 'AND i.categoria = ?' : ''
+  const extra: Parametros = categoria ? [categoria] : []
+
+  const linhasMes = consultar<{ mes: string; total: number; qtd: number }>(
+    `SELECT strftime('%m', v.data_venda) AS mes, COALESCE(SUM(v.valor_total), 0) AS total, COUNT(*) AS qtd
+       FROM vendas_musica v JOIN instrumentos i ON i.id = v.instrumento_id
+      WHERE strftime('%Y', v.data_venda) = ? ${filtroCategoria}
+      GROUP BY mes`,
+    [String(ano), ...extra],
+  )
+  const porMes: TotalMes[] = Array.from({ length: 12 }, (_, i) => {
+    const linha = linhasMes.find((l) => Number(l.mes) === i + 1)
+    return { mes: i + 1, total: arredondar(Number(linha?.total ?? 0)), quantidade: Number(linha?.qtd ?? 0) }
+  })
+
+  const prefixo = `${ano}-${String(mes).padStart(2, '0')}`
+  const linhasDia = consultar<{ dia: string; total: number; qtd: number }>(
+    `SELECT strftime('%d', v.data_venda) AS dia, COALESCE(SUM(v.valor_total), 0) AS total, COUNT(*) AS qtd
+       FROM vendas_musica v JOIN instrumentos i ON i.id = v.instrumento_id
+      WHERE strftime('%Y-%m', v.data_venda) = ? ${filtroCategoria}
+      GROUP BY dia`,
+    [prefixo, ...extra],
+  )
+  const diasNoMes = new Date(ano, mes, 0).getDate()
+  const porDia: TotalDia[] = Array.from({ length: diasNoMes }, (_, i) => {
+    const linha = linhasDia.find((l) => Number(l.dia) === i + 1)
+    return { dia: i + 1, total: arredondar(Number(linha?.total ?? 0)), quantidade: Number(linha?.qtd ?? 0) }
+  })
+
+  const anos = consultar<{ ano: string }>(
+    "SELECT DISTINCT strftime('%Y', data_venda) AS ano FROM vendas_musica ORDER BY ano DESC",
+  ).map((l) => Number(l.ano))
+  if (!anos.includes(ano)) anos.push(ano)
+  anos.sort((a, b) => b - a)
+
+  const mesAtual = porMes[mes - 1]!
+  return {
+    ano,
+    mes,
+    categoria,
+    total_ano: arredondar(porMes.reduce((soma, m) => soma + m.total, 0)),
+    vendas_ano: porMes.reduce((soma, m) => soma + m.quantidade, 0),
+    total_mes: mesAtual.total,
+    vendas_mes: mesAtual.quantidade,
+    por_mes: porMes,
+    por_dia: porDia,
+    anos_disponiveis: anos,
   }
 }

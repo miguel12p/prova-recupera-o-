@@ -2,7 +2,7 @@
 import express, { type NextFunction, type Request, type Response } from 'express'
 import { ARQUIVO_BANCO, abrirBanco } from './db.ts'
 import * as servicos from './servicos.ts'
-import { ErroApi, lerId, validarCategoriaFiltro, validarInstrumento, validarVenda } from './validacao.ts'
+import { ErroApi, lerId, validarCategoriaFiltro, validarInstrumento, validarPeriodo, validarVenda } from './validacao.ts'
 
 const PORTA = Number(process.env.PORT ?? 3001)
 
@@ -60,6 +60,12 @@ app.delete('/api/vendas/:id', (req, res) => {
 // ---------------- Resumo (faturamento total e números do filtro)
 app.get('/api/resumo', (req, res) => {
   res.json(servicos.gerarResumo(validarCategoriaFiltro(req.query.categoria)))
+})
+
+// ---------------- Financeiro (gráfico do mês e do ano)
+app.get('/api/financeiro', (req, res) => {
+  const { ano, mes } = validarPeriodo(req.query.ano, req.query.mes)
+  res.json(servicos.gerarFinanceiro(ano, mes, validarCategoriaFiltro(req.query.categoria)))
 })
 
 // ---------------- Erros

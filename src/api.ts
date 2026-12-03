@@ -4,6 +4,7 @@ import type {
   DadosInstrumento,
   DadosVenda,
   ErrosPorCampo,
+  Financeiro,
   Instrumento,
   Resumo,
   Venda,
@@ -63,5 +64,7 @@ export const api = {
   atualizarVenda: (id: number, dados: DadosVenda) => pedir<Venda>(`/api/vendas/${id}`, enviar('PUT', dados)),
   excluirVenda: (id: number) => pedir<void>(`/api/vendas/${id}`, { method: 'DELETE' }),
 
+  obterFinanceiro: (ano: number, mes: number, categoria: Categoria | '') =>
+    pedir<Financeiro>(`/api/financeiro?ano=${ano}&mes=${mes}${categoria ? `&categoria=${encodeURIComponent(categoria)}` : ''}`),
   obterResumo: (categoria: Categoria | '') => pedir<Resumo>(comFiltro('/api/resumo', categoria)),
 }

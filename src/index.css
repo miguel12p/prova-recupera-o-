@@ -529,3 +529,74 @@ select:focus {
     text-align: left;
   }
 }
+
+/* ===== Financeiro (gráficos) ===== */
+.financeiro-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.financeiro-periodo {
+  display: flex;
+  gap: 12px;
+}
+
+.financeiro-periodo label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.financeiro-cards {
+  margin-bottom: 18px;
+}
+
+.grafico-titulo {
+  margin: 18px 0 6px;
+  font-size: 1.05rem;
+  color: var(--petroleo-escuro);
+}
+
+.grafico-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.grafico-grade {
+  stroke: var(--borda);
+  stroke-width: 1;
+}
+
+.grafico-eixo {
+  fill: var(--texto-suave);
+  font-size: 11px;
+}
+
+.grafico-area {
+  fill: transparent;
+}
+
+.grafico-barra {
+  fill: var(--petroleo-borda);
+  transition: fill 0.15s;
+}
+
+.grafico-barra.destaque {
+  fill: var(--petroleo);
+}
+
+.grafico-barra-grupo:hover .grafico-barra,
+.grafico-barra-grupo:focus .grafico-barra {
+  fill: var(--petroleo-escuro);
+}
+
+.grafico-barra-grupo:focus {
+  outline: none;
+}

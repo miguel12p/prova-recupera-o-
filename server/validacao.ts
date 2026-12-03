@@ -119,3 +119,13 @@ export function validarVenda(corpo: Record<string, unknown>): DadosVenda {
     quantidade: quantidade as number,
   }
 }
+
+/** Lê ?ano= e ?mes= do período do gráfico financeiro (se vier vazio, usa o mês atual). */
+export function validarPeriodo(anoBruto: unknown, mesBruto: unknown): { ano: number; mes: number } {
+  const hoje = new Date()
+  const ano = anoBruto === undefined || anoBruto === '' ? hoje.getFullYear() : Number(anoBruto)
+  const mes = mesBruto === undefined || mesBruto === '' ? hoje.getMonth() + 1 : Number(mesBruto)
+  if (!Number.isInteger(ano) || ano < 2000 || ano > 2100) throw new ErroApi('Ano inválido.', 400)
+  if (!Number.isInteger(mes) || mes < 1 || mes > 12) throw new ErroApi('Mês inválido (use 1 a 12).', 400)
+  return { ano, mes }
+}

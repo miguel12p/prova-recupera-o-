@@ -62,6 +62,7 @@ Tabelas (ligadas por chave estrangeira):
 - **Regra 1:** bloqueia venda com quantidade maior que o estoque disponível
 - **Regra 2:** calcula `valor_total` (preço × quantidade) e diminui o estoque no banco
 - Campos obrigatórios vazios ficam destacados antes mesmo de enviar o formulário
+- Aba **Financeiro**: gráficos de barras com o valor vendido **por dia do mês** e **por mês do ano**, com total do mês e do ano (escolha mês/ano e respeita o filtro de categoria; atualiza sozinho ao registrar, editar ou excluir vendas)
 - Layout responsivo (no celular as tabelas viram cartões), em verde petróleo
 
 ### Decisões de regra de negócio
@@ -84,6 +85,7 @@ Tabelas (ligadas por chave estrangeira):
 | PUT | `/api/vendas/:id` | Edita venda |
 | DELETE | `/api/vendas/:id` | Exclui venda e devolve ao estoque |
 | GET | `/api/resumo?categoria=` | Faturamento total e números do filtro |
+| GET | `/api/financeiro?ano=&mes=&categoria=` | Total vendido por dia (mês) e por mês (ano) para os gráficos |
 
 ## Estrutura
 

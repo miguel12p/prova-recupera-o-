@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ErroApi, api } from './api.ts'
 import InstrumentoForm from './components/InstrumentoForm.tsx'
+import GraficoFinanceiro from './components/GraficoFinanceiro.tsx'
 import InstrumentosTabela from './components/InstrumentosTabela.tsx'
 import ResumoCards from './components/ResumoCards.tsx'
 import VendaForm from './components/VendaForm.tsx'
@@ -15,7 +16,7 @@ import {
   type Venda,
 } from './types.ts'
 
-type Aba = 'instrumentos' | 'vendas'
+type Aba = 'instrumentos' | 'vendas' | 'financeiro'
 
 interface Aviso {
   tipo: 'sucesso' | 'erro'
@@ -35,6 +36,7 @@ export default function App() {
   const [vendas, setVendas] = useState<Venda[]>([])
   const [resumo, setResumo] = useState<Resumo | null>(null)
   const [carregando, setCarregando] = useState(true)
+  const [versaoDados, setVersaoDados] = useState(0) // sobe a cada recarga, para o gráfico se atualizar
 
   const [instrumentoEmEdicao, setInstrumentoEmEdicao] = useState<Instrumento | null>(null)
   const [vendaEmEdicao, setVendaEmEdicao] = useState<Venda | null>(null)
@@ -57,6 +59,7 @@ export default function App() {
       setInstrumentos(filtrados)
       setVendas(listaVendas)
       setResumo(novoResumo)
+      setVersaoDados((v) => v + 1)
     } catch (erro) {
       if (numero === pedidoAtual.current) setAviso({ tipo: 'erro', texto: mensagemDe(erro, 'Erro ao carregar os dados.') })
     } finally {
@@ -168,6 +171,9 @@ export default function App() {
             <button type="button" className={aba === 'vendas' ? 'aba ativa' : 'aba'} aria-current={aba === 'vendas' ? 'page' : undefined} onClick={() => trocarAba('vendas')}>
               Vendas ({vendas.length})
             </button>
+            <button type="button" className={aba === 'financeiro' ? 'aba ativa' : 'aba'} aria-current={aba === 'financeiro' ? 'page' : undefined} onClick={() => trocarAba('financeiro')}>
+              Financeiro
+            </button>
           </nav>
 
           <div className="filtro">
@@ -192,7 +198,9 @@ export default function App() {
           </div>
         )}
 
-        {aba === 'instrumentos' ? (
+        {aba === 'financeiro' ? (
+          <GraficoFinanceiro filtro={filtro} versao={versaoDados} />
+        ) : aba === 'instrumentos' ? (
           <>
             <InstrumentoForm
               key={instrumentoEmEdicao?.id ?? 'novo'}
