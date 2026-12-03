@@ -41,6 +41,11 @@ async function pedir<T>(url: string, opcoes?: RequestInit): Promise<T> {
 
   if (!resposta.ok) {
     const erro = (dados ?? {}) as { erro?: string; campos?: ErrosPorCampo }
+    if (resposta.status === 404 && erro.erro === 'Rota não encontrada.') {
+      throw new ErroApi(
+        'A API em execução está desatualizada (rota não encontrada). Feche o "npm run dev" (Ctrl+C) e rode de novo.',
+      )
+    }
     throw new ErroApi(erro.erro ?? `Erro ${resposta.status} ao falar com o servidor.`, erro.campos)
   }
   return dados as T

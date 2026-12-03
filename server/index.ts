@@ -85,7 +85,17 @@ app.use((erro: unknown, _req: Request, res: Response, _next: NextFunction) => {
 })
 
 await abrirBanco()
-app.listen(PORTA, '127.0.0.1', () => {
+const servidor = app.listen(PORTA, '127.0.0.1', () => {
   console.log(`API rodando em http://127.0.0.1:${PORTA}`)
   console.log(`Banco de dados: ${ARQUIVO_BANCO}`)
+})
+
+servidor.on('error', (erro: NodeJS.ErrnoException) => {
+  if (erro.code === 'EADDRINUSE') {
+    console.error(`\nA porta ${PORTA} já está em uso: provavelmente existe outro "npm run dev" aberto (versão antiga da API).`)
+    console.error('Feche os outros terminais do projeto (Ctrl+C) e rode "npm run dev" de novo.\n')
+  } else {
+    console.error(erro)
+  }
+  process.exit(1)
 })

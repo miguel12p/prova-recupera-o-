@@ -32,6 +32,10 @@ O comando `npm run dev` sobe duas coisas ao mesmo tempo:
 
 O Vite repassa automaticamente as chamadas `/api/...` para a API.
 
+### Se der erro ao abrir
+
+- **"Rota não encontrada"** ou **"porta já está em uso"**: existe outro `npm run dev` antigo aberto. Feche todos os terminais do projeto (Ctrl+C; no Windows, se precisar, `taskkill /F /IM node.exe`) e rode `npm run dev` de novo. A interface sempre abre em http://localhost:5173.
+
 ### Outros comandos
 
 | Comando | Para que serve |
